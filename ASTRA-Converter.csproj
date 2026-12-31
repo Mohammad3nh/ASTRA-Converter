@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <PlatformTarget>x64</PlatformTarget>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <LangVersion>preview</LangVersion>
+    <DebugType>none</DebugType>
+    <ToolkitDir Condition="'$(ToolkitDir)' == ''">$(MSBuildProjectDirectory)\deps\illusion</ToolkitDir>
+    <CodeWalkerDir Condition="'$(CodeWalkerDir)' == ''">$(MSBuildProjectDirectory)\deps\codewalker</CodeWalkerDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src\**\*.cs" />
+    <Using Include="System;System.IO;System.Linq;System.Collections.Generic;System.Threading;System.Threading.Tasks" />
+    <Reference Include="Illusion.Assets"><HintPath>$(ToolkitDir)\Illusion.Assets.dll</HintPath></Reference>
+    <Reference Include="Illusion.Bridge"><HintPath>$(ToolkitDir)\Illusion.Bridge.dll</HintPath></Reference>
+    <Reference Include="Illusion.Domain"><HintPath>$(ToolkitDir)\Illusion.Domain.dll</HintPath></Reference>
+    <Reference Include="Illusion.Formats"><HintPath>$(ToolkitDir)\Illusion.Formats.dll</HintPath></Reference>
+    <Reference Include="CodeWalker.Core"><HintPath>$(CodeWalkerDir)\CodeWalker.Core.dll</HintPath></Reference>
+    <Reference Include="SharpDX"><HintPath>$(CodeWalkerDir)\SharpDX.dll</HintPath></Reference>
+    <Reference Include="SharpDX.Mathematics"><HintPath>$(CodeWalkerDir)\SharpDX.Mathematics.dll</HintPath></Reference>
+    <Content Include="$(ToolkitDir)\Mafia.Formats.dll" Link="Mafia.Formats.dll" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="obj\Bc7Reader.dll" Link="Bc7Reader.dll" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="obj\dinput8.dll" Link="payload\dinput8.dll" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="src\Runtime\astra_menu.lua" Link="payload\astra_menu.lua" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

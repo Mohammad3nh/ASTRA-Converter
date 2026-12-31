@@ -1,0 +1,32 @@
+# Local builds and dependencies
+/app/
+/bin/
+/obj/
+/deps/
+/.vs/
+/.idea/
+*.user
+*.suo
+*.pdb
+*.exe
+*.dll
+*.exp
+*.lib
+*.obj
+
+# User settings, backups and game content
+.env*
+*.log
+*.bak
+*.zip
+*.oiv
+*.7z
+*.rar
+*.rpf
+*.yft
+*.ytd
+*.sds
+*.mtl
+*.dds
+settings.json
+backups/
